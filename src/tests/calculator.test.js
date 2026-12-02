@@ -1,11 +1,6 @@
-const {
-  add: addition,
-  subtract: subtraction,
-  multiply: multiplication,
-  divide: division,
-} = require('../calculator');
+const { addition, subtraction, multiplication, division } = require('../calculator');
 
-describe('add', () => {
+describe('addition', () => {
   test('2 + 3 = 5', () => expect(addition(2, 3)).toBe(5));
   test('números negativos', () => expect(addition(-2, -3)).toBe(-5));
   test('positivo + negativo', () => expect(addition(5, -8)).toBe(-3));
@@ -14,7 +9,7 @@ describe('add', () => {
   test('números grandes', () => expect(addition(1e15, 1e15)).toBe(2e15));
 });
 
-describe('subtract', () => {
+describe('subtraction', () => {
   test('10 - 4 = 6', () => expect(subtraction(10, 4)).toBe(6));
   test('resultado negativo', () => expect(subtraction(4, 10)).toBe(-6));
   test('subtrair número negativo', () => expect(subtraction(5, -3)).toBe(8));
@@ -23,7 +18,7 @@ describe('subtract', () => {
   test('número menos ele mesmo é zero', () => expect(subtraction(6, 6)).toBe(0));
 });
 
-describe('multiply', () => {
+describe('multiplication', () => {
   test('45 * 2 = 90', () => expect(multiplication(45, 2)).toBe(90));
   test('multiplicar por zero', () => expect(multiplication(123, 0)).toBe(0));
   test('multiplicar por um', () => expect(multiplication(8, 1)).toBe(8));
@@ -32,7 +27,7 @@ describe('multiply', () => {
   test('decimais', () => expect(multiplication(0.5, 0.5)).toBeCloseTo(0.25));
 });
 
-describe('divide', () => {
+describe('division', () => {
   test('20 / 5 = 4', () => expect(division(20, 5)).toBe(4));
   test('resultado decimal', () => expect(division(1, 4)).toBe(0.25));
   test('sinais opostos', () => expect(division(-10, 2)).toBe(-5));
